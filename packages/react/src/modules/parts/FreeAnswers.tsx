@@ -21,6 +21,11 @@ export function freeOf(state: ConnectionState): FreeAnswersState | null {
   return state.status === 'noWallet' ? state.free ?? null : null;
 }
 
+/** The account that answers the chat, as the visitor knows it: TensorPass for its free answers, ended or not. */
+export const accountName = (state: ConnectionState): string => (
+  state.status === 'connected' ? state.providerName : freeOf(state) ? WEB_ACCOUNT_NAMES.tensorpass : ''
+);
+
 /** Whether the page answers for free now. */
 export const answersFree = (state: ConnectionState): boolean => Boolean(freeOf(state)?.session);
 

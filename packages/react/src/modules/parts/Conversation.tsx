@@ -15,7 +15,7 @@ import type { PreparedAttachment } from '@tensorpass/aiconnect/attachments';
 import type { ChatTurn } from '../../useAiChat.ts';
 import { QuestionAttachments } from './attachments/AttachmentRows.tsx';
 import { ConnectStep } from './ConnectStep.tsx';
-import { freeEnded, FreeInvitation, FreeLeft } from './FreeAnswers.tsx';
+import { accountName, freeEnded, FreeInvitation, FreeLeft } from './FreeAnswers.tsx';
 import { offersPlan, PlanOffer } from './PlanOffer.tsx';
 import { useActionAttribute } from './moduleAnalytics.ts';
 import { ArrowIcon } from './icons.tsx';
@@ -36,7 +36,7 @@ interface QuestionProps {
 
 function Question({ text, attachments, unread }: QuestionProps) {
   const { moduleMessages, state } = useAiConnect();
-  const account = state.status === 'connected' ? state.providerName : '';
+  const account = accountName(state);
   return (
     <>
       {attachments?.length ? <QuestionAttachments attachments={attachments} /> : null}
@@ -45,7 +45,7 @@ function Question({ text, attachments, unread }: QuestionProps) {
           <span className="aic-visually-hidden">{moduleMessages.question}: </span>{text}
         </p>
       ) : null}
-      {unread ? (
+      {unread && account ? (
         <p className="aic-unread">
           {moduleMessages.unreadPages.replaceAll('{count}', String(unread)).replaceAll('{account}', account)}
         </p>

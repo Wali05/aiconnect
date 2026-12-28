@@ -22,6 +22,7 @@ import { DropZone } from './attachments/DropZone.tsx';
 import { useAttachments } from './attachments/useAttachments.ts';
 import { Composer } from './Composer.tsx';
 import { Conversation } from './Conversation.tsx';
+import { accountName } from './FreeAnswers.tsx';
 import { CloseIcon, NewChatIcon } from './icons.tsx';
 import { ModuleAnalytics } from './moduleAnalytics.ts';
 import { ModuleFoot } from './ModuleFoot.tsx';
@@ -72,7 +73,7 @@ function FrameHeader({ chat, title, titleId, onClose, fieldRef }: Omit<ChatFrame
 
 export function ChatFrame({ module, chat, fieldRef, layer = ALWAYS_SHOWN, ...header }: ChatFrameProps) {
   const { moduleMessages, state } = useAiConnect();
-  const account = state.status === 'connected' ? state.providerName : '';
+  const account = accountName(state);
   const policy = module.attachments;
   const attachments = useAttachments(attachmentsOn(policy) ? policy : undefined);
   // The question box starts again, with its text and its dictation, under a key each visitor who leaves changes.
